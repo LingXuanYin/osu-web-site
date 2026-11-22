@@ -1,16 +1,17 @@
 # Third-party notices
 
-This project is distributed under the terms in [LICENSE](LICENSE) (PolyForm Strict
-1.0.0). That licence covers **this project's own code only**. The third-party code
-listed below is covered by its own, separate, permissive licences, which are
-reproduced here as those licences require. Nothing in `LICENSE` removes or narrows
-any right you have in the third-party code under its own terms.
+This project's own code is released under the MIT licence in [LICENSE](LICENSE).
+The third-party code and assets listed below are covered by their own licences, which
+are reproduced or linked here as those licences require. Nothing in `LICENSE`
+removes or narrows any right you have in the third-party material under its own terms.
+
+"osu!" is a trademark of ppy Pty Ltd. This project is not affiliated with or
+endorsed by ppy.
 
 ## Ported code: ppy/osu and ppy/osu-framework
 
-osu!web ports game logic and algorithms from osu!lazer. The upstream code is MIT
-licensed, which permits distributing derivative works under different terms
-provided the copyright notice is retained. It is retained here.
+Suwebo ports game logic and algorithms from osu!lazer. The upstream code is MIT
+licensed; the copyright notice is retained here.
 
 Reference revisions this project is written against:
 
@@ -37,6 +38,15 @@ Reference revisions this project is written against:
 > IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 > CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+The same MIT text applies verbatim to every MIT-licensed item in this file,
+substituting the copyright holder named for that item.
+
+### Test fixtures from ppy/osu
+
+A few test fixtures are copied unmodified from the ppy/osu repository (MIT, same
+notice as above); some of them are very small excerpts of real beatmaps that ppy ships
+as test data. No other real community beatmap is included in this repository.
+
 ### What is deliberately NOT ported
 
 `osu-resources` — the official skin textures, hit samples, and fonts — is **not**
@@ -44,24 +54,66 @@ MIT and is **not** used here. Every default-skin texture is generated at runtime
 an SVG data URI and every hit sample is hand-synthesised PCM. See `CLAUDE.md` for
 the rule that keeps it that way.
 
+## Ported code: dotnet/runtime (MIT)
+
+`src/mods/dotnetRandom.ts` is a line-by-line port of the seeded `System.Random`
+implementation (`Random.Net5CompatImpl.cs`, the Knuth subtractive generator) from
+dotnet/runtime v8.0.0, needed so that seeded mods (Random, and the mania column
+transforms in `src/modes/mania/columnTransforms.ts` that use it) produce the same
+output as the reference client. dotnet/runtime is MIT licensed:
+
+> Copyright (c) .NET Foundation and Contributors
+>
+> (MIT licence text as above.)
+
+Upstream: <https://github.com/dotnet/runtime/blob/main/LICENSE.TXT>
+
+## Vendored agent skills: mattpocock/skills (MIT)
+
+`.claude/skills/` holds a verbatim copy of selected skills from
+<https://github.com/mattpocock/skills> (commit `6fd9479`, 2026-10-06). They are
+development tooling for AI coding agents and are not part of the shipped site.
+
+> Copyright (c) 2026 Matt Pocock
+>
+> (MIT licence text as above.)
+
+The same notice is kept next to the files in `.claude/skills/LICENSE-mattpocock-skills`.
+
 ## Bundled runtime dependencies
+
+Packages whose code ends up in the production bundle (`npm run build`), including
+transitive dependencies. Licence and copyright line are taken from each package's own
+`LICENSE` file or, where the npm package ships none, its `package.json` author field
+and upstream repository.
 
 | Package | Licence | Copyright |
 | --- | --- | --- |
 | `pixi.js` | MIT | Copyright (c) 2013-2023 Mathew Groves, Chad Engler |
+| `@pixi/colord` | MIT | Vlad Shilov |
+| `eventemitter3` | MIT | Copyright (c) 2014 Arnout Kazemier |
+| `gifuct-js` | MIT | Copyright (c) 2015 Matt Way |
+| `js-binary-schema-parser` | MIT | Copyright (c) 2015 Matt Way |
+| `ismobilejs` | MIT | Copyright (c) 2019 Kai Mallea |
+| `parse-svg-path` | MIT | Copyright (c) 2013 Jake Rosoman |
+| `@xmldom/xmldom` | MIT | Copyright 2019 - present Christopher J. Brody and other contributors; Copyright 2012 - 2017 @jindw and other contributors |
+| `earcut` | ISC | Copyright (c) 2026, Mapbox |
+| `tiny-lru` | BSD-3-Clause | Copyright (c) 2026, Jason Mulligan |
 | `fflate` | MIT | Copyright (c) 2026 Arjun Barrett |
 | `spark-md5` | WTFPL OR MIT | Copyright (C) 2015 André Cruz |
 | `lzma-js-simple-v2` | MIT | Kionell |
-| `onnxruntime-web` | MIT | Copyright (c) Microsoft Corporation |
-| `idb-keyval` | Apache-2.0 | Jake Archibald |
-
-The `onnxruntime-web` npm package ships without a `LICENSE` file; its MIT licence
-and copyright line are taken from the upstream repository,
-<https://github.com/microsoft/onnxruntime/blob/main/LICENSE>.
+| `idb-keyval` | Apache-2.0 | Copyright 2016, Jake Archibald |
 
 The MIT text above applies verbatim to each MIT-licensed package, substituting its
-own copyright holder. `idb-keyval` is licensed under the Apache License 2.0; its
-full text is at <https://www.apache.org/licenses/LICENSE-2.0>.
+own copyright holder. The Apache-2.0 package (`idb-keyval`) is licensed under the
+Apache License 2.0; the full text is at <https://www.apache.org/licenses/LICENSE-2.0>.
+The ISC licence is the MIT text with the "sublicense" and "merge" wording removed
+(<https://opensource.org/license/isc-license-txt>). The BSD-3-Clause package is
+licensed under the BSD 3-Clause text at <https://opensource.org/license/bsd-3-clause>,
+with the copyright holder named in the table.
+
+Type-only packages (`@types/*`, `@webgpu/types`) are build-time only and are not part of
+the shipped bundle.
 
 ## Bundled fonts (SIL Open Font License 1.1)
 
@@ -95,9 +147,9 @@ does not carry a copyright line of its own; the line above is the one the packag
 
 ## Bundled icon paths (Font Awesome Free 5.15.4)
 
-Twenty-four icons are copied as SVG path data into `src/shell/icons.ts`; no npm package is
+Twenty-seven icons are copied as SVG path data into `src/shell/icons.ts`; no npm package is
 added, and no font file is bundled. The data comes from `@fortawesome/free-solid-svg-icons@5.15.4`
-(and, for the regular heart, pause-circle and play-circle, `@fortawesome/free-regular-svg-icons@5.15.4`). Each entry in
+(and, for pause-circle and play-circle, `@fortawesome/free-regular-svg-icons@5.15.4`). Each entry in
 `icons.ts` names its source file. The shapes are not modified; the path strings are copied
 verbatim and checked against the packed originals.
 
@@ -112,9 +164,6 @@ The CC BY 4.0 text is at <https://creativecommons.org/licenses/by/4.0/legalcode>
 
 ## Licence compatibility note
 
-Every dependency above is permissive (MIT / Apache-2.0 / WTFPL / SIL OFL 1.1) and therefore
-permits this project to be distributed under stricter terms. **Copyleft
-dependencies (GPL, LGPL, AGPL, SSPL) are incompatible with this project's
-licence and must not be added.** GPL-family licences require that downstream
-recipients receive the right to redistribute; `LICENSE` explicitly withholds that
-right. The two cannot both be satisfied.
+Every code dependency above is permissive (MIT / ISC / BSD / Apache-2.0 / WTFPL / SIL OFL 1.1),
+which keeps this project consistent with its own MIT licence and with upstream ppy/osu.
+**Copyleft dependencies (GPL, LGPL, AGPL, SSPL) must not be added.**
